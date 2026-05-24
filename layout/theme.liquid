@@ -13,17 +13,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 
-    {% comment %} Performance: Preload LCP product image — eliminates 1,438ms load delay {% endcomment %}
-    {%- if request.path contains '/products/' and product.media.size > 0 -%}
-      <link
-        rel="preload"
-        as="image"
-        href="{{ product.media[0].preview_image | image_url: width: 1200 }}"
-        imagesrcset="{{ product.media[0].preview_image | image_url: width: 352 }} 352w, {{ product.media[0].preview_image | image_url: width: 832 }} 832w, {{ product.media[0].preview_image | image_url: width: 1200 }} 1200w, {{ product.media[0].preview_image | image_url: width: 1920 }} 1920w"
-        imagesizes="(min-width: 750px) calc(100vw - 25rem), 100vw"
-        fetchpriority="high"
-      >
-    {%- endif -%}
+
     {%- if request.path contains '/collections/' and collection.products.size > 0 -%}
       {%- assign _first_product = collection.products[0] -%}
       {%- if _first_product.featured_media -%}
