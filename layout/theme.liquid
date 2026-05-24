@@ -72,6 +72,10 @@
 
     {%- comment -%} Self-hosted Google Fonts (Albert Sans + Sen) — eliminates 2 third-party origins {%- endcomment -%}
     {%- render 'google-fonts' -%}
+    
+    {%- comment -%} Preload critical self-hosted fonts to prevent FOUT {%- endcomment -%}
+    <link rel="preload" as="font" href="{{ 'albert-sans-latin.woff2' | asset_url }}" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="{{ 'sen-latin.woff2' | asset_url }}" type="font/woff2" crossorigin>
 
     {%- comment -%}
       PDP LCP image preload. The Mo Chef PDP trace showed the LCP image (the
